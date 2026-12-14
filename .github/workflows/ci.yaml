@@ -1,6 +1,7 @@
 name: 🔎 Code Safety
 run-name: Running Code Safety for ${{ github.ref }} on ${{ github.event_name }} 🔎
 on:
+  workflow_call:
   pull_request:
     branches:
       - main
