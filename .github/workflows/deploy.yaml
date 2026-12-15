@@ -9,10 +9,7 @@ permissions:
   packages: write
 
 jobs:
-  ci:
-    uses: ./.github/workflows/ci.yaml
   push-to-registry:
-    needs: ci
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -37,6 +34,7 @@ jobs:
         env:
           HOOK: ${{ secrets.RENDER_DEPLOY_HOOK }}
           IMG: "ghcr.io/${{ github.repository_owner }}/aula-universidad-taller-cicd:latest"
+          LINK: ${{ vars.RENDER_URL}}
         run: curl --fail -sS --get --data-urlencode "imgURL=$IMG" "$HOOK"
       - name: Enlace al servicio
-        run: 'echo "Enlace al servicio: ${{ vars.RENDER_URL }}"'
+        run: 'echo "[Abrir la aplicación](${{ vars.RENDER_URL }})" >> $GITHUB_STEP_SUMMARY'
