@@ -4,10 +4,6 @@
 
 This repository contains a very simple web service that simulates rolling a die by generating a random number. The main purpose of this project is to help you practice and understand key concepts of Continuous Integration (CI) and Continuous Deployment (CD). Throughout this workshop, you will explore how to set up a CI/CD pipeline with GitHub Actions for code quality checks, deliver the image to DockerHub and deploy to Render.
 
-- **Workshop slides**: [View the slides](https://docs.google.com/presentation/d/17neLk6ssM7UQ9Pdps_acDprkiNpDgS43Ql9k1R6lwus/edit?usp=sharing)
-- **Deployed service**: [https://simple-service-wvoo.onrender.com](https://simple-service-wvoo.onrender.com)
-  _Note: Render will spin down the service if it doesn't receive requests for the last 15 minutes. For more details, check [this page](https://render.com/docs/free#spinning-down-on-idle)._
-
 ## Table of Contents
 
 - [Python CI/CD Kata](#python-cicd-kata)
@@ -35,7 +31,6 @@ This repository contains a very simple web service that simulates rolling a die 
   - On Mac and Windows, install Docker Desktop.
   - On Linux, install Docker Engine: [Installation Steps](https://docs.docker.com/engine/install/)
   - Post-installation: Run Docker as a non-root user: [Guide](https://docs.docker.com/engine/install/linux-postinstall/#manage-docker-as-a-non-root-user)
-- Create a DockerHub account (you can sign up using GitHub): [DockerHub](https://hub.docker.com)
 - Create a Render account (you can sign up using GitHub): [Render](https://render.com/)
 - **(Recommended)** Install [VS Code](https://code.visualstudio.com/). On the workshop day, open the practice in VS Code and install the recommended extensions when prompted (watch for the popup in the bottom right corner). While optional, this will enable useful integrations that enhance the experience.
 
@@ -124,12 +119,12 @@ uv run pytest
 
 ## Deployment
 
-### Docker and Docker Hub
+### Docker
 
 1. **Build the Docker image:**
 
    ```sh
-   docker build -t <username>/<service-name>:latest .
+   docker build -t ghcr.io/<username>/<service-name>:latest .
    docker images
    ```
 
@@ -137,13 +132,12 @@ uv run pytest
 
    ```sh
    docker ps
-   docker run -p 10000:10000 <username>/<service-name>
+   docker run -p 10000:10000 ghcr.io/<username>/<service-name>
    docker ps
    ```
 
-3. **Create a public repository on Docker Hub** using the service name you selected.
-4. **Generate a personal access token for Docker Hub**: [Create Token](https://app.docker.com/settings/personal-access-tokens).
-5. **Log in to Docker** using your personal access token when prompted for the password:
+4. **Generate a personal access token for GitHub**.
+5. **Log in to GitHub** using your personal access token when prompted for the password:
 
    ```sh
    docker login --username <username>
@@ -152,7 +146,7 @@ uv run pytest
 6. **Push the image to Docker Hub:**
 
    ```sh
-   docker push <username>/<service-name>:latest
+   docker push ghcr.io/<username>/<service-name>:latest
    ```
 
 ### Deploying the Docker Image to Render
@@ -160,7 +154,7 @@ uv run pytest
 1. **Add a new web service:** in the [Render Dashboard](https://dashboard.render.com/).
 
    - Select **"Existing Image"** as the source.
-   - Enter: `docker.io/<username>/<service-name>`. No credentials are needed.
+   - Enter: `ghcr.io/<username>/<service-name>`. No credentials are needed.
    - Click **Connect**.
    - Name your deployment (e.g., `simple-service`).
    - Select the **free tier**.
@@ -173,7 +167,7 @@ uv run pytest
 
      ```sh
      DEPLOY_WEBHOOK_URL=<URL from Render Settings -> Deploy -> Deploy Hook>
-     curl "${DEPLOY_WEBHOOK_URL}&imgURL=docker.io%2F<username>%2F<service-name>%3Alatest"
+     curl "${DEPLOY_WEBHOOK_URL}&imgURL=ghcr.io%2F<username>%2F<service-name>%3Alatest"
      ```
 
      **Note:** The `:` and `/` characters in the image URL are URL-encoded:
@@ -218,7 +212,7 @@ More details: [Act Usage Guide](https://nektosact.com/usage/index.html#using-eve
 
 ### Submission
 
-To submit the exercise, please send an email to aulaupm@nextdigital.es before the start of the next workshop (December 9, 2025), including:
+To submit the exercise, please send an email to aulauah@nextdigital.es before the 26th of December of 2026, including:
 
-1. The link to the GitHub Actions CI/CD pipeline used to deploy the service to Docker Hub and Render.
-2. The URL of the deployed service. The URL should point directly to the Swagger documentation.
+1. The link to your GitHub repo, where the CI and CD workflows are implemented.
+2. The URL of the deployed service in Render.
