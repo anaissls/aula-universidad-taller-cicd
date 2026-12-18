@@ -212,7 +212,7 @@ More details: [Act Usage Guide](https://nektosact.com/usage/index.html#using-eve
 
 ### Submission
 
-To submit the exercise, please send an email to aulauah@nextdigital.es before the 26th of December of 2026, including:
+To submit the exercise, please send an email to aulauah@nextdigital.es before the 26th of December of 2026 (included), including:
 
 1. The link to your GitHub repo, where the CI and CD workflows are implemented.
 2. The URL of the deployed service in Render.
