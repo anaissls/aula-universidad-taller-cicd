@@ -140,7 +140,7 @@ uv run pytest
 5. **Log in to GitHub** using your personal access token when prompted for the password:
 
    ```sh
-   docker login --username <username>
+   docker login ghcr.io --username <username>
    ```
 
 6. **Push the image:**
