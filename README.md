@@ -2,7 +2,7 @@
 
 ![Rocket](docs/rocket.png)
 
-This repository contains a very simple web service that simulates rolling a die by generating a random number. The main purpose of this project is to help you practice and understand key concepts of Continuous Integration (CI) and Continuous Deployment (CD). Throughout this workshop, you will explore how to set up a CI/CD pipeline with GitHub Actions for code quality checks, deliver the image to DockerHub and deploy to Render.
+This repository contains a very simple web service that simulates rolling a die by generating a random number. The main purpose of this project is to help you practice and understand key concepts of Continuous Integration (CI) and Continuous Deployment (CD). Throughout this workshop, you will explore how to set up a CI/CD pipeline with GitHub Actions for code quality checks, deliver the image and deploy it to Render.
 
 ## Table of Contents
 
@@ -17,7 +17,7 @@ This repository contains a very simple web service that simulates rolling a die 
     - [Static type checker](#static-type-checker)
     - [Tests](#tests)
   - [Deployment](#deployment)
-    - [Docker and Docker Hub](#docker-and-docker-hub)
+    - [Docker](#docker)
     - [Deploying the Docker Image to Render](#deploying-the-docker-image-to-render)
   - [Pre-commit hooks](#pre-commit-hooks)
   - [Github Actions Extra: Running GitHub Actions Locally with Act](#github-actions-extra-running-github-actions-locally-with-act)
@@ -143,7 +143,7 @@ uv run pytest
    docker login --username <username>
    ```
 
-6. **Push the image to Docker Hub:**
+6. **Push the image:**
 
    ```sh
    docker push ghcr.io/<username>/<service-name>:latest
@@ -214,5 +214,5 @@ More details: [Act Usage Guide](https://nektosact.com/usage/index.html#using-eve
 
 To submit the exercise, please send an email to aulauah@nextdigital.es before the 26th of December of 2026 (included), including:
 
-1. The link to your GitHub repo, where the CI and CD workflows are implemented.
+1. The link to your GitHub repo, where the CI and CD workflows are implemented in GitHub Actions.
 2. The URL of the deployed service in Render.
